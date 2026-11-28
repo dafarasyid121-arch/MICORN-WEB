@@ -6,8 +6,8 @@
 <title>King Micron – Simulasi Bisnis Mie Jagung</title>
 <!--
 === CARA SIMPAN DATA KE GOOGLE SPREADSHEET ===
-1. Buat Google Sheet baru > Extensions > Apps Script. Tempel kode ini lalu Deploy > New deployment > Web app
-   (Execute as: Me, Who has access: Anyone). Salin URL-nya ke SCRIPT_URL di bawah.
+1. Buka Google Sheet > Extensions > Apps Script. Tempel kode ini, lalu Deploy > New deployment > Web app
+   (Execute as: Me, Who has access: Anyone). Salin URL Web app (berakhiran /exec) ke SCRIPT_URL di bawah.
 
 function doPost(e){
   var d = JSON.parse(e.postData.contents);
@@ -22,134 +22,170 @@ function doGet(){
    .sort(function(a,b){return b.valuation-a.valuation}).slice(0,10);
   return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);
 }
-(Setelah mengubah kode, Deploy > Manage deployments > New version.)
 -->
 <style>
 :root{--y:#f6b800;--d:#3b2a14;--c:#fff8e1;--g:#2e7d32;--r:#c62828}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(#fff3c4,#ffe082);color:var(--d);min-height:100vh}
-.wrap{max-width:760px;margin:0 auto;padding:16px}
-.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 14px #0002;margin-bottom:14px}
-h1{margin:0;font-size:2rem}h2{margin:0 0 8px}h3{margin:16px 0 6px;font-size:1rem}
-.logo{text-align:center;font-size:3rem}
-.sub{color:#7a5d2e;margin:4px 0 12px}
-input{width:100%;padding:12px;margin:6px 0;border:2px solid #e0c36b;border-radius:10px;font-size:1rem}
-button{font:inherit;cursor:pointer}
-.btn{background:var(--y);color:var(--d);border:0;border-radius:12px;padding:13px 20px;font-weight:700;width:100%;margin-top:10px;font-size:1rem}
-.btn:hover{filter:brightness(.95)}
-.opts{display:grid;gap:8px}
-.opt{text-align:left;background:var(--c);border:2px solid #e0c36b;border-radius:12px;padding:12px;color:var(--d)}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:linear-gradient(#ffe082,#fff3c4);color:var(--d);min-height:100vh;overflow-x:hidden}
+.wrap{max-width:720px;margin:0 auto;padding:12px;position:relative;z-index:1}
+.bg span{position:fixed;bottom:-50px;font-size:28px;opacity:.35;animation:up linear infinite;z-index:0}
+.fall{position:fixed;top:-40px;z-index:9;animation:fall linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes steam{0%{opacity:0;transform:translateY(0) scale(.6)}30%{opacity:.9}100%{opacity:0;transform:translateY(-34px) scale(1.5)}}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(110vw)}}
+@keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 18px #0002;margin-bottom:12px;animation:pop .45s both}
+h1{margin:6px 0;font-size:2.2rem;text-align:center;color:#c62828;text-shadow:2px 2px 0 var(--y)}
+h2{margin:0 0 6px}h3{margin:14px 0 6px;font-size:1rem}
+.sub{color:#7a5d2e;margin:4px 0 10px;text-align:center}
+.scene{position:relative;height:210px;border-radius:16px;overflow:hidden;margin-bottom:12px;background:linear-gradient(#8ed6ff,#d8f3ff 62%,#c9b48a 62%);box-shadow:0 6px 18px #0002;animation:pop .45s both}
+.scene.sm{height:150px}
+.cloud{position:absolute;top:14px;font-size:2rem;animation:drift 22s linear infinite}
+.sun{position:absolute;right:10px;top:6px;font-size:2rem}
+.shop{position:absolute;left:6%;bottom:0;width:52%;height:78%;background:#fff3e0;border:3px solid #6d4c41;border-radius:8px 8px 0 0}
+.awn{height:24px;background:repeating-linear-gradient(90deg,#e53935 0 18px,#fff 18px 36px);margin:-3px -3px 0;border-radius:8px 8px 0 0}
+.sign{margin:5px 8px;background:var(--d);color:#ffd54f;font-weight:800;font-size:.72rem;text-align:center;border-radius:6px;padding:2px;white-space:nowrap;overflow:hidden}
+.win{position:relative;margin:6px 12px;height:42%;background:#ffe9a0;border:2px solid #6d4c41;border-radius:6px;text-align:center;font-size:1.8rem}
+.sm .win{font-size:1.3rem}
+.st{position:absolute;bottom:50%;left:42%;width:9px;height:9px;border-radius:50%;background:#fff;animation:steam 2s infinite}
+.s2{left:52%;animation-delay:.6s}.s3{left:60%;animation-delay:1.2s}
+.owner{position:absolute;right:3%;bottom:0;display:flex;width:105px;animation:bob 1.7s infinite}
+.owner.two{width:170px}
+.bub{position:absolute;top:8px;left:42%;right:3%;background:#fff;border-radius:14px;padding:7px 10px;font-size:.82rem;font-weight:600;box-shadow:0 2px 6px #0003;animation:pop .5s both}
+.sm .bub{top:4px}
+.btn{display:block;width:100%;background:var(--y);color:var(--d);border:0;border-radius:14px;padding:14px;font-weight:800;margin-top:10px;font-size:1.05rem;cursor:pointer;box-shadow:0 4px 0 #b58500;transition:.1s;font-family:inherit}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b58500}
+.btn.g{background:#eee;box-shadow:0 4px 0 #bbb}.btn.w{background:#25d366;color:#fff;box-shadow:0 4px 0 #168a44;animation:pulse 1.6s infinite}
+.opts{display:grid;gap:8px}.o3{grid-template-columns:repeat(3,1fr)}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--c);border:3px solid #ecd48a;border-radius:14px;padding:10px;color:var(--d);cursor:pointer;font-family:inherit;font-size:.95rem;transition:.15s}
+.opt:hover:not(:disabled){transform:translateY(-3px);border-color:var(--y)}
 .opt.on{border-color:var(--d);background:#ffe9a0}
-.opt small{display:block;color:#7a5d2e;margin-top:3px}
-.bar{display:flex;gap:6px;margin-bottom:10px}
-.bar span{flex:1;height:8px;border-radius:5px;background:#e0c36b}.bar span.on{background:var(--d)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.9rem}
-.stats div{background:var(--c);border-radius:10px;padding:8px}
-.pv{background:#fffbe6;border:2px dashed var(--y);border-radius:12px;padding:12px;margin-top:14px;font-size:.92rem}
-table{width:100%;border-collapse:collapse}td{padding:6px 4px;border-bottom:1px solid #eee}td:last-child{text-align:right;font-weight:600}
+.opt.v{flex-direction:column;text-align:center;gap:2px;padding:10px 4px}
+.opt small{display:block;color:#7a5d2e}
+.ic{font-size:2.2rem}.v .ic{font-size:2rem}
+.bar{display:flex;gap:6px;margin-bottom:8px}.bar span{flex:1;height:10px;border-radius:6px;background:#ecd48a}.bar span.on{background:#e53935}
+.stats{display:flex;gap:8px}.stats div{flex:1;background:var(--c);border-radius:12px;padding:8px;text-align:center;font-size:.85rem}.stats b{display:block;font-size:1rem}
+input[type=text],input[type=tel]{width:100%;padding:12px;margin:5px 0;border:3px solid #ecd48a;border-radius:12px;font-size:1rem;font-family:inherit}
+input[type=range]{width:100%;accent-color:#e53935}
+.pv{background:#fffbe6;border:3px dashed var(--y);border-radius:14px;padding:10px;margin-top:12px;text-align:center}
+.pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.pills span{background:#fff;border-radius:20px;padding:5px 10px;font-size:.85rem;font-weight:700;box-shadow:0 1px 3px #0003}
+.tag{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:20px;background:var(--d);color:#fff}
+.big{font-size:4.5rem;text-align:center;animation:bob 1.2s infinite}.shk{animation:shake .6s 2}
+.num{font-size:2rem;font-weight:900;text-align:center;margin:4px 0 10px}
 .pos{color:var(--g)}.neg{color:var(--r)}
-.tag{display:inline-block;font-size:.75rem;padding:3px 9px;border-radius:20px;background:var(--d);color:#fff}
-.big{font-size:4rem;text-align:center}
-input[type=range]{padding:0;border:0}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td{padding:5px 3px;border-bottom:1px solid #eee}td:last-child{text-align:right;font-weight:600}
+details{margin-top:10px;background:var(--c);border-radius:12px;padding:8px}summary{cursor:pointer;font-weight:700}
 </style>
 </head>
 <body>
+<div class="bg" id="bg"></div>
 <div class="wrap" id="app"></div>
 <script>
 // ====== PENGATURAN (silakan ubah) ======
-const SCRIPT_URL = "https://docs.google.com/spreadsheets/d/1rDGNj2ELCnEpkymyIudETP3InjHfGOc-oTU5AUh8H20/edit?usp=drivesdk";            // isi URL Google Apps Script (lihat petunjuk di atas)
-const WA_NUMBER  = "6282140779085"; // nomor WhatsApp penjualan (format 62...)
-const BRAND = {nama:"Mie Jagung Kamu", tagline:"Mie sehat dari jagung pilihan", warna:"#f6b800",
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOLjZCrLP4VXiHktBGj14PJcaWt99mrvmiflBjMURrLA-MbBZmO5EpckUHMkLINt_P/exec";   // tempel URL Web app Apps Script (berakhiran /exec), BUKAN link spreadsheet
+const WA_NUMBER  = "6282140779085";
+const BRAND = {nama:"Mie Jagung", tagline:"Mie sehat dari jagung pilihan", warna:"#f6b800",
   logo:"logo.png", foto:"produk.jpg"}; // taruh logo.png & produk.jpg satu folder dengan index.html
-const TH = {miliarder:1e9, triliuner:1.5e9}; // batas valuasi akhir
+const TH = {miliarder:1.5e9, triliuner:3e9};
 
 // ====== DATA ======
 const BANKS=[
- {n:"Bank Sejahtera",loan:150e6,r:.06,d:"Modal kecil, bunga ringan 6% per sesi. Aman tapi terbatas."},
- {n:"Bank Maju",loan:300e6,r:.12,d:"Modal sedang, bunga 12% per sesi. Seimbang."},
- {n:"Bank Berani",loan:600e6,r:.24,d:"Modal besar, bunga tinggi 24% per sesi. Untung besar atau rugi besar!"}];
+ {n:"Bank Sejahtera",loan:150e6,r:.06,d:"Modal kecil, bunga ringan 6%/sesi. Aman."},
+ {n:"Bank Maju",loan:300e6,r:.12,d:"Modal sedang, bunga 12%/sesi. Seimbang."},
+ {n:"Bank Berani",loan:600e6,r:.24,d:"Modal besar, bunga 24%/sesi. Berisiko!"}];
 const CITIES=[
- {n:"Kediri",base:50000,comp:.2,rent:.7,wage:.8,d:"Pesaing sedikit, sewa & gaji murah, tapi pasar kecil. (Level: Mudah)"},
- {n:"Bandung",base:90000,comp:.4,rent:1,wage:1,d:"Pasar kuliner ramai, pesaing sedang. (Level: Sedang)"},
- {n:"Jakarta",base:160000,comp:.6,rent:1.5,wage:1.3,d:"Pasar terbesar, tapi pesaing banyak, sewa & gaji mahal. (Level: Sulit)"}];
-const SCALES=[
- {n:"Rumahan",cap:30000,fix:20e6},{n:"UMKM",cap:100000,fix:70e6},{n:"Pabrik Mini",cap:300000,fix:200e6}];
-const QUAL=[
- {n:"Hemat",vc:3000,f:.85,b:-.05,d:"Bahan murah"},{n:"Standar",vc:4000,f:1,b:0,d:"Jagung pilihan"},{n:"Premium",vc:5500,f:1.25,b:.08,d:"Jagung super + kemasan eksklusif"}];
+ {n:"Kediri",base:50000,comp:.2,rent:.7,wage:.8,d:"Pesaing sedikit, sewa murah, pasar kecil. ⭐ Mudah"},
+ {n:"Bandung",base:90000,comp:.4,rent:1,wage:1,d:"Kuliner ramai, pesaing sedang. ⭐⭐ Sedang"},
+ {n:"Jakarta",base:160000,comp:.6,rent:1.5,wage:1.3,d:"Pasar terbesar, pesaing banyak, mahal. ⭐⭐⭐ Sulit"}];
+const SCALES=[{n:"Rumahan",cap:30000,fix:25e6},{n:"UMKM",cap:100000,fix:90e6},{n:"Pabrik Mini",cap:300000,fix:260e6}];
+const QUAL=[{n:"Hemat",vc:3000,f:.85,b:-.05},{n:"Standar",vc:4000,f:1,b:0},{n:"Premium",vc:5500,f:1.25,b:.08}];
 const PRICE=[{p:8000,f:1.4},{p:10000,f:1},{p:13000,f:.65}];
-const MKT=[{n:"Tanpa promosi",pc:0,f:1,b:-.03},{n:"Promosi sedang",pc:.04,f:1.2,b:.04},{n:"Promosi gencar",pc:.1,f:1.45,b:.1}];
+const MKT=[{n:"Diam",pc:0,f:1,b:-.03},{n:"Sedang",pc:.04,f:1.2,b:.04},{n:"Gencar",pc:.1,f:1.45,b:.1}];
+const EI=['🚚','💸','🔧','🌽','👷','📱','🧼'];
 const EVENTS=[
- {k:"Internal",t:"Pemasok jagung hilang!",d:"Pemasok utama tiba-tiba berhenti mengirim jagung. Apa langkahmu?",o:[
-  {t:"Cari pemasok baru (harga lebih mahal)",e:{v:1.15}},
-  {t:"Pakai jagung kualitas rendah seadanya",e:{v:.95,d:.85,b:-.1}},
-  {t:"Hentikan produksi sementara",e:{d:.75,c:.1}}]},
+ {k:"Internal",t:"Pemasok jagung hilang!",d:"Pemasok utama berhenti mengirim jagung. Apa langkahmu?",o:[
+  {t:"Cari pemasok baru (lebih mahal)",e:{v:1.15}},{t:"Pakai jagung kualitas rendah",e:{v:.95,d:.85,b:-.1}},{t:"Hentikan produksi sementara",e:{d:.75,c:.1}}]},
  {k:"Eksternal",t:"Pesaing banting harga!",d:"Kompetitor menjual mie sejenis jauh lebih murah.",o:[
-  {t:"Ikut turunkan harga 15%",e:{p:.85,d:1.05}},
-  {t:"Fokus promosi keunggulan kualitas",e:{c:.15,d:1.1,b:.1}},
-  {t:"Diamkan saja",e:{d:.8}}]},
- {k:"Internal",t:"Mesin produksi rusak",d:"Mesin pengolah adonan mogok di tengah produksi.",o:[
-  {t:"Servis darurat",e:{c:.2}},
-  {t:"Tetap pakai seadanya",e:{d:.85,b:-.05}},
-  {t:"Sewa mesin pengganti",e:{v:1.08,d:.95}}]},
- {k:"Eksternal",t:"Harga jagung naik",d:"Cuaca buruk membuat panen gagal dan harga bahan baku naik.",o:[
-  {t:"Naikkan harga jual 10%",e:{p:1.1,d:.9}},
-  {t:"Tahan harga, laba menipis",e:{v:1.2}},
-  {t:"Campur resep dengan tepung",e:{v:1.05,d:.92,b:-.05}}]},
+  {t:"Ikut turunkan harga 15%",e:{p:.85,d:1.05}},{t:"Fokus promosi kualitas",e:{c:.15,d:1.1,b:.1}},{t:"Diamkan saja",e:{d:.8}}]},
+ {k:"Internal",t:"Mesin produksi rusak",d:"Mesin adonan mogok di tengah produksi.",o:[
+  {t:"Servis darurat",e:{c:.2}},{t:"Tetap pakai seadanya",e:{d:.85,b:-.05}},{t:"Sewa mesin pengganti",e:{v:1.08,d:.95}}]},
+ {k:"Eksternal",t:"Harga jagung naik",d:"Panen gagal, harga bahan baku naik.",o:[
+  {t:"Naikkan harga jual 10%",e:{p:1.1,d:.9}},{t:"Tahan harga, laba menipis",e:{v:1.2}},{t:"Campur resep dengan tepung",e:{v:1.05,d:.92,b:-.05}}]},
  {k:"Internal",t:"Karyawan kunci resign",d:"Kepala produksi mengundurkan diri mendadak.",o:[
-  {t:"Naikkan gaji agar bertahan",e:{c:.1}},
-  {t:"Rekrut & latih orang baru",e:{c:.06,d:.92}},
-  {t:"Karyawan lain lembur",e:{v:1.1}}]},
+  {t:"Naikkan gaji agar bertahan",e:{c:.1}},{t:"Rekrut & latih orang baru",e:{c:.06,d:.92}},{t:"Karyawan lain lembur",e:{v:1.1}}]},
  {k:"Eksternal",t:"Mie jagungmu viral di TikTok!",d:"Pesanan melonjak. Bagaimana menyikapinya?",o:[
-  {t:"Genjot produksi sebanyak-banyaknya",e:{d:1.5,v:1.05}},
-  {t:"Naikkan harga 15%",e:{p:1.15,d:1.25}},
-  {t:"Biasa saja",e:{d:1.1}}]},
- {k:"Internal",t:"Komplain kebersihan produk",d:"Seorang pelanggan menulis ulasan buruk soal kebersihan.",o:[
-  {t:"Tarik produk & perbaiki proses",e:{c:.12,b:.05}},
-  {t:"Bantah di media sosial",e:{d:.85,b:-.15}},
-  {t:"Klarifikasi + urus sertifikat PIRT/halal",e:{c:.08,b:.1,d:1.05}}]}];
+  {t:"Genjot produksi sebanyak-banyaknya",e:{d:1.5,v:1.05}},{t:"Naikkan harga 15%",e:{p:1.15,d:1.25}},{t:"Biasa saja",e:{d:1.1}}]},
+ {k:"Internal",t:"Komplain kebersihan produk",d:"Pelanggan menulis ulasan buruk soal kebersihan.",o:[
+  {t:"Tarik produk & perbaiki proses",e:{c:.12,b:.05}},{t:"Bantah di media sosial",e:{d:.85,b:-.15}},{t:"Klarifikasi + urus PIRT/halal",e:{c:.08,b:.1,d:1.05}}]}];
 
-// ====== STATE ======
-let G={}, app=document.getElementById('app');
+// ====== TAMPILAN ======
+let G={lv:1}, app=document.getElementById('app'), gsel='';
 const rp=n=>{const a=Math.abs(n),s=n<0?'-':'';return s+'Rp '+(a>=1e9?(a/1e9).toFixed(2).replace('.',',')+' miliar':a>=1e6?Math.round(a/1e6)+' juta':Math.round(a).toLocaleString('id-ID'))};
 const show=h=>{app.innerHTML=h;scrollTo(0,0)};
 const bar=()=>`<div class="bar">${[0,1,2,3].map(i=>`<span class="${i<G.s?'on':''}"></span>`).join('')}</div>`;
-function send(o){ if(!SCRIPT_URL)return console.log('DATA (SCRIPT_URL kosong):',o);
+const av=g=>`<svg viewBox="0 0 100 130" width="100%"><ellipse cx="50" cy="126" rx="30" ry="4" fill="#0003"/>${g=='f'?'<rect x="24" y="36" width="52" height="58" rx="24" fill="#4e342e"/>':''}<rect x="22" y="80" width="56" height="46" rx="18" fill="${g=='m'?'#1e88e5':'#d81b60'}"/><path d="M34 86h32v40H34z" fill="#fff"/><circle cx="50" cy="54" r="22" fill="#f5c9a0"/><path d="M28 52a22 20 0 0 1 44 0z" fill="#4e342e"/><rect x="31" y="26" width="38" height="14" fill="#fff"/><circle cx="37" cy="26" r="10" fill="#fff"/><circle cx="50" cy="19" r="12" fill="#fff"/><circle cx="63" cy="26" r="10" fill="#fff"/><circle cx="42" cy="55" r="2.6" fill="#222"/><circle cx="58" cy="55" r="2.6" fill="#222"/><circle cx="36" cy="62" r="4" fill="#f8a5a5" opacity=".6"/><circle cx="64" cy="62" r="4" fill="#f8a5a5" opacity=".6"/><path d="M43 63q7 7 14 0" stroke="#a33" stroke-width="2.5" fill="none" stroke-linecap="round"/>${g=='m'?'<path d="M42 60q8-5 16 0" stroke="#3b2a14" stroke-width="3" fill="none"/>':''}</svg>`;
+const scene=(msg,sm,two)=>`<div class="scene ${sm?'sm':''}"><div class="sun">☀️</div><div class="cloud">☁️</div><div class="shop"><div class="awn"></div><div class="sign">🍜 ${BRAND.nama.toUpperCase()}</div><div class="win"><span>🍜</span><i class="st"></i><i class="st s2"></i><i class="st s3"></i></div></div><div class="owner ${two?'two':''}">${two?av('m')+av('f'):av(G.g||'f')}</div>${msg?`<div class="bub">${msg}</div>`:''}</div>`;
+const card=(ic,t,s,on)=>`<button class="opt ${on||''}" onclick="${on===undefined?'':''}"></button>`;
+function rain(a){for(let i=0;i<28;i++){const s=document.createElement('span');s.className='fall';s.textContent=a[i%a.length];s.style.cssText=`left:${Math.random()*100}vw;animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()}s;font-size:${18+Math.random()*18}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),5500)}}
+function count(id,to){const el=document.getElementById(id),t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=rp(to*p);if(p<1)requestAnimationFrame(f)})(t0)}
+document.getElementById('bg').innerHTML=Array.from({length:9},(_,i)=>`<span style="left:${i*11+2}vw;animation-duration:${14+i*2}s;animation-delay:-${i*3}s">${['🌽','🍜','🪙'][i%3]}</span>`).join('');
+const OK=()=>/script\.google\.com/.test(SCRIPT_URL);
+function send(o){if(!OK())return console.log('DATA (SCRIPT_URL kosong):',o);
  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).catch(()=>{});}
+const wa=m=>window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(m),'_blank');
 
 // ====== LAYAR ======
 function home(){
- show(`<div class="card"><div style="text-align:center"><img src="${BRAND.logo}" alt="" style="height:80px" onerror="this.style.display='none'"></div><div class="logo">🌽👑</div><h1 style="text-align:center">KING MICRON</h1><p class="sub" style="text-align:center"><b>${BRAND.nama}</b> · ${BRAND.tagline}</p><div style="text-align:center"><img src="${BRAND.foto}" alt="" style="max-width:100%;max-height:200px;border-radius:12px" onerror="this.style.display='none'"></div>
- <p class="sub" style="text-align:center">Simulasi bisnis Mie Jagung. Kelola modal, harga, promosi & krisis selama 4 sesi. Bisakah kamu jadi triliuner?</p>
- <input id="nm" placeholder="Nama / Kelas"><input id="hp" type="tel" placeholder="No. HP / WhatsApp">
- <button class="btn" onclick="start()">🚀 Mulai Bermain</button><button class="btn" style="background:#eee" onclick="board()">🏆 Papan Peringkat</button></div>`);
+ show(`${scene('Selamat datang di toko mie jagung! Yuk jadi juragan sukses 🌽',0,true)}
+ <div class="card"><div style="text-align:center"><img src="${BRAND.logo}" alt="" style="height:70px" onerror="this.style.display='none'"></div>
+ <h1>👑 KING MICRON</h1><p class="sub"><b>${BRAND.nama}</b> · ${BRAND.tagline}</p>
+ <div style="text-align:center"><img src="${BRAND.foto}" alt="" style="max-width:100%;max-height:180px;border-radius:14px" onerror="this.style.display='none'"></div>
+ <button class="btn" onclick="who()">🚀 Mulai Bermain</button>
+ <button class="btn g" onclick="board()">🏆 Papan Peringkat</button>
+ <button class="btn w" onclick="wa('Halo, saya mau pesan Mie Micron!')">🍜 Pesan Mie Micron Sekarang</button></div>`);
 }
+function who(){
+ show(`${scene('Kenalan dulu yuk! Kamu juragan yang mana? 😄',1)}
+ <div class="card"><h2>🧑‍🍳 Pilih Karaktermu</h2>
+ <div class="opts o3" style="grid-template-columns:1fr 1fr">
+ <button class="opt v ${gsel=='m'?'on':''}" id="gm" onclick="setG('m')"><div style="width:90px">${av('m')}</div><b>Laki-laki</b></button>
+ <button class="opt v ${gsel=='f'?'on':''}" id="gf" onclick="setG('f')"><div style="width:90px">${av('f')}</div><b>Perempuan</b></button></div>
+ <input id="nm" type="text" placeholder="Nama / Kelas"><input id="hp" type="tel" placeholder="No. HP / WhatsApp">
+ <button class="btn" onclick="start()">✅ Buka Tokoku!</button><button class="btn g" onclick="home()">⬅️ Kembali</button></div>`);
+}
+function setG(g){gsel=g;gm.classList.toggle('on',g=='m');gf.classList.toggle('on',g=='f')}
 function start(){
- const name=nm.value.trim(),hp=document.getElementById('hp').value.trim();
+ const name=document.getElementById('nm').value.trim(),hp=document.getElementById('hp').value.trim();
+ if(!gsel){alert('Pilih karakter dulu ya 😊');return}
  if(!name||hp.replace(/\D/g,'').length<9){alert('Isi nama/kelas dan nomor HP yang valid ya.');return}
- G={name,hp,lv:1,s:0,ef:{},phase:'plan',brand:1,dec:{scale:0,q:1,p:1,m:1,prod:70},log:[],evs:[...EVENTS].sort(()=>Math.random()-.5).slice(0,4),last:0};
- send({type:'daftar',name,hp}); pickBank();
-}
-function pickBank(){
- show(`<div class="card"><h2>🏦 Pilih Sumber Modal</h2><p class="sub">Modal besar = peluang besar, tapi bunga tinggi jadi beban tiap sesi.</p><div class="opts">`+
- BANKS.map((b,i)=>`<button class="opt" onclick="setBank(${i})"><b>${b.n}</b> – ${rp(b.loan)} (bunga ${b.r*100}%/sesi)<small>${b.d}</small></button>`).join('')+`</div></div>`);
+ G={name,hp,g:gsel,lv:1,s:0,ef:{},phase:'plan',brand:1,dec:{scale:0,q:1,p:1,m:1,prod:70},log:[],evs:[...EVENTS].sort(()=>Math.random()-.5).slice(0,4),last:0};
+ send({type:'daftar',name,hp});
+ show(`${scene(`Halo ${G.g=='m'?'Pak':'Bu'} Bos ${name}! Kita butuh modal dulu 🏦`,1)}<div class="card"><h2>🏦 Pilih Modal Awal</h2><p class="sub">Modal besar = peluang besar, tapi bunga jadi beban tiap sesi.</p><div class="opts">`+
+ BANKS.map((b,i)=>`<button class="opt" onclick="setBank(${i})"><span class="ic">${['🏦','🏛️','💎'][i]}</span><span><b>${b.n}</b> · ${rp(b.loan)}<small>${b.d}</small></span></button>`).join('')+`</div></div>`);
 }
 function setBank(i){G.bank=BANKS[i];G.loan=G.cash=BANKS[i].loan;
- show(`<div class="card"><h2>📍 Pilih Kota Usaha</h2><p class="sub">Tiap kota punya pasar, pesaing, sewa & gaji berbeda.</p><div class="opts">`+
- CITIES.map((c,i)=>`<button class="opt" onclick="setCity(${i})"><b>${c.n}</b><small>${c.d}</small></button>`).join('')+`</div></div>`);}
+ show(`${scene('Mau buka toko di kota mana? 📍',1)}<div class="card"><h2>📍 Pilih Kota</h2><div class="opts">`+
+ CITIES.map((c,i)=>`<button class="opt" onclick="setCity(${i})"><span class="ic">${['🌾','🌄','🏙️'][i]}</span><span><b>${c.n}</b><small>${c.d}</small></span></button>`).join('')+`</div></div>`);}
 function setCity(i){G.city=CITIES[i];G.phase='plan';plan();}
 
 function crisis(){
  const ev=G.evs[G.s];
- show(`<div class="card">${bar()}<span class="tag">Sesi ${G.s+1}/4 · Krisis ${ev.k}</span><h2 style="margin-top:10px">⚠️ ${ev.t}</h2><p class="sub">Rencana awalmu sudah dikunci. Pilih responmu, lalu kamu bisa menyesuaikan strategi.</p><p>${ev.d}</p><div class="opts">`+
- ev.o.map((o,i)=>`<button class="opt" onclick="setEv(${i})">${o.t}</button>`).join('')+`</div></div>`);
+ show(`${scene('Waduh, ada masalah! Cepat ambil keputusan! 😱',1)}<div class="card">${bar()}<span class="tag">Sesi ${G.s+1}/4 · Krisis ${ev.k}</span>
+ <div class="big shk">${EI[EVENTS.findIndex(x=>x.t==ev.t)]}</div><h2 style="text-align:center">${ev.t}</h2><p class="sub">${ev.d}</p><div class="opts">`+
+ ev.o.map((o,i)=>`<button class="opt" onclick="setEv(${i})"><span class="ic">${['1️⃣','2️⃣','3️⃣'][i]}</span><b>${o.t}</b></button>`).join('')+`</div></div>`);
 }
 function setEv(i){G.ef=G.evs[G.s].o[i].e;G.efT=G.evs[G.s].o[i].t;G.phase='adjust';plan();}
 
 function calc(rand){
  const d=G.dec,c=G.city,sc=SCALES[d.scale],q=QUAL[d.q],pr=PRICE[d.p],m=MKT[d.m],e=G.ef;
- const price=pr.p*(e.p||1),vc=(q.vc+1200*c.wage+600)*(e.v||1);
+ const price=pr.p*(e.p||1),vc=(q.vc+1800*c.wage+900)*(e.v||1);
  const prod=Math.round(sc.cap*d.prod/100);
- const dem=Math.round(c.base*(1-c.comp*.5)*G.brand*pr.f*q.f*m.f*(e.d||1)*rand);
+ const dem=Math.round(c.base*(1-Math.min(.9,c.comp+.06*G.s)*.5)*G.brand*pr.f*q.f*m.f*(e.d||1)*rand);
  const sold=Math.min(prod,dem),rev=sold*price;
  const fixed=sc.fix*c.rent,extra=(e.c||0)*sc.fix,interest=G.loan*G.bank.r;
  const mk=m.pc*rev,varC=prod*vc;
@@ -158,84 +194,78 @@ function calc(rand){
  return {price,vc,prod,dem,sold,rev,fixed,extra,interest,mk,varC,profit,bep};
 }
 function hint(e){const h=[];if(e.d)h.push(e.d<1?'permintaan turun':'permintaan naik');if(e.v)h.push(e.v>1?'biaya produksi naik':'biaya produksi turun');if(e.p)h.push(e.p>1?'harga jual naik':'harga jual turun');if(e.c)h.push('ada biaya tambahan');if(e.b)h.push(e.b>0?'brand menguat':'brand melemah');return h.join(', ')||'tidak ada'}
-function opts(title,k,arr,lab){const lk=G.phase=='adjust'&&(k=='scale'||k=='q');return `<h3>${title}${lk?' 🔒':''}</h3><div class="opts">`+arr.map((o,i)=>`<button ${lk?'disabled style="opacity:.55"':''} class="opt ${G.dec[k]==i?'on':''}" onclick="pick('${k}',${i})">${lab(o)}</button>`).join('')+`</div>`}
+function opts(title,k,arr,f){const lk=G.phase=='adjust'&&(k=='scale'||k=='q');return `<h3>${title}${lk?' 🔒':''}</h3><div class="opts o3">`+arr.map((o,i)=>{const [ic,t,s]=f(o,i);return `<button ${lk?'disabled style="opacity:.5"':''} class="opt v ${G.dec[k]==i?'on':''}" onclick="pick('${k}',${i})"><span class="ic">${ic}</span><b>${t}</b><small>${s}</small></button>`}).join('')+`</div>`}
 function plan(){
  const c=G.city,adj=G.phase=='adjust';if(!adj)G.ef={};
- show(`<div class="card">${bar()}<span class="tag">Sesi ${G.s+1}/4 · ${adj?'Evaluasi & Penyesuaian':'Perencanaan Awal'}</span>
- <div class="stats" style="margin-top:10px"><div>💰 Kas<br><b>${rp(G.cash)}</b></div><div>🏦 Utang<br><b>${rp(G.loan)}</b></div><div>📍 Kota<br><b>${c.n}</b></div><div>⭐ Brand<br><b>${G.brand.toFixed(2)}</b></div></div>
- ${adj?`<p class="sub">⚠️ <b>${G.evs[G.s].t}</b> – responmu: <i>${G.efT}</i><br>Dampak: ${hint(G.ef)}<br>Skala & kualitas sudah terkunci. Sesuaikan harga, promosi, dan target produksi.</p>`:'<p class="sub">Susun rencana awal. Setelah dikunci akan muncul krisis, jadi sisakan kas cadangan!</p>'}
- ${opts('🏭 Skala produksi (biaya tetap/sesi, sewa & gaji)','scale',SCALES,o=>`<b>${o.n}</b> – kapasitas ${o.cap.toLocaleString('id-ID')} bungkus<small>Biaya tetap ${rp(o.fix*c.rent)}</small>`)}
- ${opts('🌽 Kualitas bahan (biaya bahan baku)','q',QUAL,o=>`<b>${o.n}</b> – ${rp(o.vc)}/bungkus<small>${o.d}</small>`)}
- ${opts('🏷️ Harga jual per bungkus','p',PRICE,o=>`<b>${rp(o.p)}</b>`)}
- ${opts('📣 Anggaran pemasaran','m',MKT,o=>`<b>${o.n}</b> – ${o.pc*100}% dari omzet`)}
+ const msg=adj?`Krisis: ${hint(G.ef)}. Sesuaikan harga, promosi & produksi! 💪`:'Susun rencanamu, lalu kunci. Sisakan kas cadangan ya! 🧠';
+ show(`${scene(msg,1)}<div class="card">${bar()}<span class="tag">Sesi ${G.s+1}/4 · ${adj?'Evaluasi & Penyesuaian':'Perencanaan Awal'}</span>
+ <div class="stats" style="margin-top:10px"><div>💰 Kas<b>${rp(G.cash)}</b></div><div>🏦 Utang<b>${rp(G.loan)}</b></div><div>⭐ Brand<b>${'★'.repeat(Math.round(G.brand*2))}</b></div></div>
+ ${adj?`<p class="sub">⚠️ <b>${G.evs[G.s].t}</b> → ${G.efT}</p>`:''}
+ ${opts('🏭 Skala produksi','scale',SCALES,(o,i)=>[['🏠','🏪','🏭'][i],o.n,(o.cap/1000)+' rb bungkus'])}
+ ${opts('🌽 Kualitas bahan','q',QUAL,(o,i)=>[['🌽','🌽🌽','👑'][i],o.n,rp(o.vc)])}
+ ${opts('🏷️ Harga jual','p',PRICE,(o,i)=>['💵',rp(o.p),['Murah','Standar','Premium'][i]])}
+ ${opts('📣 Pemasaran','m',MKT,(o,i)=>[['🤫','📣','🚀'][i],o.n,(o.pc*100)+'% omzet'])}
  <h3>📦 Target produksi: <span id="pl">${G.dec.prod}</span>% kapasitas</h3>
  <input type="range" min="20" max="100" step="5" value="${G.dec.prod}" oninput="G.dec.prod=+this.value;pl.textContent=this.value;pv()">
  <div class="pv" id="pv"></div>
- <button class="btn" onclick="${adj?'run()':'crisis()'}">${adj?'▶️ Jalankan Produksi & Penjualan':'🔒 Kunci Rencana & Hadapi Krisis'}</button></div>`);
+ <button class="btn" onclick="${adj?'run()':'crisis()'}">${adj?'▶️ Jalankan Penjualan!':'🔒 Kunci Rencana & Hadapi Krisis'}</button></div>`);
  pv();
 }
 function pick(k,i){G.dec[k]=i;plan();}
 function pv(){
  const r=calc(1);
- document.getElementById('pv').innerHTML=`<b>📊 Dasar ekonomi (estimasi)</b><br>
- Biaya tetap + bunga + krisis: ${rp(r.fixed+r.extra+r.interest)}<br>
- Biaya variabel (bahan + tenaga kerja + BOP): ${rp(r.vc)}/bungkus<br>
- Produksi: ${r.prod.toLocaleString('id-ID')} bungkus · <b>BEP: ${r.bep.toLocaleString('id-ID')} bungkus</b><br>
- Perkiraan permintaan: ${r.dem.toLocaleString('id-ID')} bungkus<br>
- ${r.prod<r.bep?'<span class="neg">⚠️ Produksi di bawah BEP, pasti rugi!</span>':r.prod>r.dem*1.15?'<span class="neg">⚠️ Produksi jauh di atas permintaan, banyak stok terbuang.</span>':'<span class="pos">✅ Rencana terlihat masuk akal.</span>'}`;
+ const st=r.prod<r.bep?'😰 <span class="neg">Di bawah BEP, pasti rugi!</span>':r.prod>r.dem*1.15?'😅 <span class="neg">Produksi kebanyakan, stok terbuang</span>':'😄 <span class="pos">Rencana terlihat aman!</span>';
+ document.getElementById('pv').innerHTML=`<div style="font-size:1.1rem;font-weight:700">${st}</div>
+ <div class="pills"><span>🎯 BEP ${r.bep.toLocaleString('id-ID')}</span><span>📦 Produksi ${r.prod.toLocaleString('id-ID')}</span><span>🛒 Perkiraan laku ${r.dem.toLocaleString('id-ID')}</span></div>
+ <details><summary>📊 Hitungan ekonomi lengkap</summary><p style="text-align:left;font-size:.88rem;margin:6px 0">Biaya tetap + bunga + krisis: <b>${rp(r.fixed+r.extra+r.interest)}</b><br>Biaya variabel (bahan + tenaga kerja + BOP): <b>${rp(r.vc)}</b>/bungkus<br>BEP = biaya tetap ÷ (harga − biaya variabel)</p></details>`;
 }
 function run(){
- const r=calc(.92+Math.random()*.16);
+ const r=calc(.85+Math.random()*.3);
  G.cash+=r.profit;G.last=r.profit;
  const d=G.dec;G.brand=Math.min(2,Math.max(.6,G.brand+QUAL[d.q].b+MKT[d.m].b+(G.ef.b||0)));
  G.log.push({s:G.s+1,profit:r.profit,cash:G.cash});
- const bk=G.cash<0;
- show(`<div class="card">${bar()}<h2>📈 Laporan Sesi ${G.s+1}</h2><table>
- <tr><td>Produksi</td><td>${r.prod.toLocaleString('id-ID')}</td></tr>
- <tr><td>Permintaan</td><td>${r.dem.toLocaleString('id-ID')}</td></tr>
- <tr><td>Terjual</td><td>${r.sold.toLocaleString('id-ID')} ${r.sold>=r.bep?'(di atas BEP ✅)':'(di bawah BEP ⚠️)'}</td></tr>
- <tr><td>Stok tak terjual</td><td>${(r.prod-r.sold).toLocaleString('id-ID')}</td></tr>
- <tr><td>Pendapatan</td><td>${rp(r.rev)}</td></tr>
- <tr><td>Biaya variabel</td><td>-${rp(r.varC)}</td></tr>
- <tr><td>Biaya tetap</td><td>-${rp(r.fixed)}</td></tr>
- <tr><td>Pemasaran</td><td>-${rp(r.mk)}</td></tr>
- <tr><td>Bunga bank</td><td>-${rp(r.interest)}</td></tr>
- <tr><td>Biaya krisis</td><td>-${rp(r.extra)}</td></tr>
- <tr><td><b>Laba/Rugi</b></td><td class="${r.profit>=0?'pos':'neg'}">${rp(r.profit)}</td></tr>
- <tr><td><b>Kas sekarang</b></td><td>${rp(G.cash)}</td></tr></table>
- <button class="btn" onclick="next()">${bk?'Lihat hasil':G.s<3?'Lanjut ke sesi berikutnya ➡️':'🏁 Lihat hasil akhir'}</button></div>`);
+ const bk=G.cash<0,up=r.profit>=0;
+ show(`${scene(up?'Mantap! Dagangan laris manis! 🎉':'Aduh... kita rugi sesi ini 😢',1)}<div class="card">${bar()}
+ <div class="big">${up?'🎉':'😢'}</div><h2 style="text-align:center">Laba/Rugi Sesi ${G.s+1}</h2>
+ <div class="num ${up?'pos':'neg'}" id="cn">0</div>
+ <div class="stats"><div>🍜 Terjual<b>${r.sold.toLocaleString('id-ID')}</b></div><div>🗑️ Sisa<b>${(r.prod-r.sold).toLocaleString('id-ID')}</b></div><div>💰 Kas<b>${rp(G.cash)}</b></div></div>
+ <p class="sub">${r.sold>=r.bep?'✅ Penjualan di atas BEP':'⚠️ Penjualan di bawah BEP'}</p>
+ <details><summary>📋 Laporan lengkap</summary><table>
+ <tr><td>Produksi / Permintaan</td><td>${r.prod.toLocaleString('id-ID')} / ${r.dem.toLocaleString('id-ID')}</td></tr>
+ <tr><td>Pendapatan</td><td>${rp(r.rev)}</td></tr><tr><td>Biaya variabel</td><td>-${rp(r.varC)}</td></tr>
+ <tr><td>Biaya tetap</td><td>-${rp(r.fixed)}</td></tr><tr><td>Pemasaran</td><td>-${rp(r.mk)}</td></tr>
+ <tr><td>Bunga bank</td><td>-${rp(r.interest)}</td></tr><tr><td>Biaya krisis</td><td>-${rp(r.extra)}</td></tr></table></details>
+ <button class="btn" onclick="next()">${bk?'Lihat hasil':G.s<3?'Lanjut sesi berikutnya ➡️':'🏁 Lihat hasil akhir'}</button></div>`);
+ count('cn',r.profit);rain(up?['🪙','🌽']:['💸']);
 }
 function next(){ if(G.cash<0||G.s>=3)return finish(); G.s++;G.phase='plan';plan(); }
 
 function finish(){
  const net=G.cash-G.loan,val=net+3*Math.max(0,G.last);
- let t,e,msg,k;
- if(G.cash<0||val<=0){k="bangkrut";t="BANGKRUT";e="💀";msg="Kas habis atau utang melebihi aset. Pelajaran: hitung BEP, jaga biaya, dan pilih bunga sesuai kemampuan."}
- else if(val>=TH.triliuner){k="triliuner";t="TRILIUNER";e="👑";msg="Luar biasa! Strategi, harga, dan responmu terhadap krisis nyaris sempurna. Mie jagungmu jadi raja pasar!"}
- else if(val>=TH.miliarder){k="miliarder";t="MILIARDER";e="💎";msg="Hebat! Bisnismu tumbuh pesat dan sehat. Sedikit lagi menuju puncak!"}
- else{k="jutawan";t="JUTAWAN";e="💰";msg="Bisnismu selamat dan untung. Coba kota/bank/strategi lain untuk naik level!"}
+ let t,e,msg,r;
+ if(G.cash<0||val<=0){t="BANGKRUT";e="💀";r=['💸','😢'];msg="Kas habis atau utang melebihi aset. Pelajaran: hitung BEP, jaga biaya, dan pilih bunga sesuai kemampuan."}
+ else if(val>=TH.triliuner){t="TRILIUNER";e="👑";r=['👑','💎','🪙','🎉'];msg="Luar biasa! Strategimu nyaris sempurna. Mie jagungmu jadi raja pasar!"}
+ else if(val>=TH.miliarder){t="MILIARDER";e="💎";r=['💎','🪙','🎉'];msg="Hebat! Bisnismu tumbuh pesat dan sehat!"}
+ else{t="JUTAWAN";e="💰";r=['🪙','🌽'];msg="Bisnismu selamat dan untung. Coba kota/bank/strategi lain untuk naik level!"}
  send({type:'hasil',name:G.name,hp:G.hp,bank:G.bank.n,city:G.city.n,result:t,valuation:Math.round(val)});
  try{const l=JSON.parse(localStorage.lb||'[]');l.push({name:G.name,city:G.city.n,result:t,valuation:Math.round(val)});localStorage.lb=JSON.stringify(l)}catch(x){}
  G.res=t;
- show(`<div class="card"><div class="big">${e}</div><h1 style="text-align:center">${t}</h1>
- <p style="text-align:center">${msg}</p>
- <table><tr><td>Kas akhir</td><td>${rp(G.cash)}</td></tr><tr><td>Utang dilunasi</td><td>-${rp(G.loan)}</td></tr>
- <tr><td>Valuasi bisnis</td><td><b>${rp(val)}</b></td></tr>
- ${G.log.map(l=>`<tr><td>Sesi ${l.s} laba/rugi</td><td class="${l.profit>=0?'pos':'neg'}">${rp(l.profit)}</td></tr>`).join('')}</table>
- <h3>🍜 Pilih level Mie Micron kamu</h3><div class="opts" style="grid-template-columns:repeat(3,1fr)" id="lv">${[1,2,3].map(n=>`<button class="opt ${n==1?'on':''}" style="text-align:center" onclick="setLv(${n})"><b>Level ${n}</b></button>`).join('')}</div><button class="btn" onclick="order()">🍜 Pesan Mie Micron via WhatsApp</button>
- <button class="btn" style="background:#eee" onclick="board()">🏆 Papan Peringkat</button><button class="btn" style="background:#eee" onclick="home()">🔄 Main Lagi</button></div>`);
+ show(`${scene(t=='BANGKRUT'?'Jangan menyerah, coba lagi ya! 💪':'Kita berhasil, Bos! 🥳',1)}<div class="card"><div class="big">${e}</div><h1>${t}</h1>
+ <p class="sub">${msg}</p><div class="num" id="cn">0</div><p class="sub">Valuasi bisnis akhir</p>
+ <details><summary>📋 Ringkasan 4 sesi</summary><table><tr><td>Kas akhir</td><td>${rp(G.cash)}</td></tr><tr><td>Utang dilunasi</td><td>-${rp(G.loan)}</td></tr>
+ ${G.log.map(l=>`<tr><td>Sesi ${l.s}</td><td class="${l.profit>=0?'pos':'neg'}">${rp(l.profit)}</td></tr>`).join('')}</table></details>
+ <h3>🍜 Pilih level Mie Micron kamu</h3><div class="opts o3" id="lv">${[1,2,3].map(n=>`<button class="opt v ${n==1?'on':''}" onclick="setLv(${n})"><span class="ic">${'🌶️'.repeat(n)}</span><b>Level ${n}</b></button>`).join('')}</div>
+ <button class="btn w" onclick="order()">🍜 Pesan Mie Micron via WhatsApp</button>
+ <button class="btn g" onclick="board()">🏆 Papan Peringkat</button><button class="btn g" onclick="home()">🔄 Main Lagi</button></div>`);
+ count('cn',val);rain(r);
 }
-G.lv=1;
 function setLv(n){G.lv=n;[...document.querySelectorAll('#lv .opt')].forEach((b,i)=>b.classList.toggle('on',i+1==n))}
-function order(){
- const m=`Halo, saya ${G.name} habis main King Micron (hasil: ${G.res}). Saya mau pesan Mie Micron dengan level ${G.lv}.`;
- window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(m),'_blank');
-}
+function order(){wa(`Halo, saya ${G.name} habis main King Micron (hasil: ${G.res}). Saya mau pesan Mie Micron dengan level ${G.lv}.`)}
 async function board(){
- show('<div class="card"><h2>🏆 Papan Peringkat</h2><p>Memuat...</p></div>');
+ show('<div class="card"><h2>🏆 Papan Peringkat</h2><p class="sub">Memuat...</p></div>');
  let rows=[];
- try{rows=SCRIPT_URL?await (await fetch(SCRIPT_URL)).json():JSON.parse(localStorage.lb||'[]').sort((a,b)=>b.valuation-a.valuation).slice(0,10)}catch(x){}
- show(`<div class="card"><h2>🏆 Papan Peringkat Top 10</h2>${rows.length?'<table>'+rows.map((r,i)=>`<tr><td>${i+1}. ${String(r.name).replace(/</g,'&lt;')} <small>(${r.city}, ${r.result})</small></td><td>${rp(r.valuation)}</td></tr>`).join('')+'</table>':'<p>Belum ada data. Jadilah yang pertama!</p>'}<button class="btn" onclick="home()">⬅️ Kembali</button></div>`);
+ try{rows=OK()?await (await fetch(SCRIPT_URL)).json():JSON.parse(localStorage.lb||'[]').sort((a,b)=>b.valuation-a.valuation).slice(0,10)}catch(x){}
+ show(`<div class="card"><h2 style="text-align:center">🏆 Top 10 Juragan</h2>${rows.length?'<table>'+rows.map((r,i)=>`<tr><td>${['🥇','🥈','🥉'][i]||(i+1)+'.'} ${String(r.name).replace(/</g,'&lt;')} <small>(${r.city}, ${r.result})</small></td><td>${rp(r.valuation)}</td></tr>`).join('')+'</table>':'<p class="sub">Belum ada data. Jadilah yang pertama!</p>'}${OK()?'':'<p class="sub" style="font-size:.8rem">ℹ️ Papan peringkat masih lokal (hanya di perangkat ini). Isi SCRIPT_URL dengan URL Web app Apps Script agar tersambung ke spreadsheet.</p>'}<button class="btn g" onclick="home()">⬅️ Kembali</button></div>`);
 }
 document.documentElement.style.setProperty('--y',BRAND.warna);
 home();
